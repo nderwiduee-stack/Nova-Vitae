@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Proyecto ARES</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: monospace;
+  background: black;
+  color: #00ffcc;
+}
+
+/* SUBTITULO */
+#sub {
+  position: fixed;
+  top: 10px;
+  right: 15px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* FIRMA */
+#firma {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  font-size: 12px;
+  opacity: 0.4;
+}
+
+/* PANTALLAS */
+.screen {
+  display: none;
+  padding: 20px;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.active {
+  display: block;
+}
+
+/* BOTONES */
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: black;
+  color: #00ffcc;
+  border: 1px solid #00ffcc;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #00ffcc;
+  color: black;
+}
+
+/* CAJAS */
+.box {
+  border: 1px solid #00ffcc;
+  padding: 15px;
+  margin-top: 10px;
+  white-space: pre-wrap;
+}
+
+/* TITULO */
+h1 {
+  border-bottom: 2px solid #00ffcc;
+  text-align: center;
+}
+
+/* TEXTO QUE SE ESCRIBE */
+#typing {
+  min-height: 200px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="sub">Nova Vitae</div>
+<div id="firma">pasteldepapa7 / nadiezz2</div>
+
+<!-- INICIO -->
+<div id="inicio" class="screen active">
+
+<img src="logo.png" style="width:200px; display:block; margin:auto; margin-bottom:20px;">
+
+<h1>PROYECTO ARES</h1>
+
+<div class="box" id="typing"></div>
+
+<button id="btn" onclick="go('menu')" style="display:none;">Acceder al sistema</button>
+
+</div>
+
+<!-- MENU -->
+<div id="menu" class="screen">
+
+<img src="logo.png" style="width:100px; display:block; margin:auto; margin-bottom:10px;">
+
+<h1>Panel de Control</h1>
+
+<button onclick="go('info')">¿Quiénes somos?</button>
+<button onclick="go('ares')">Proyecto ARES</button>
+<button onclick="go('clasificado')">Archivos Clasificados</button>
+
+<button onclick="go('inicio')">Cerrar sesión</button>
+</div>
+
+<!-- INFO -->
+<div id="info" class="screen">
+<button onclick="go('menu')">⬅ Volver</button>
+<h1>¿Quiénes somos?</h1>
+
+<div class="box">
+Somos una organización internacional de carácter humanitario y operativo.
+
+Actuamos públicamente como una ONG médica, pero en secreto combatimos:
+
+- Terrorismo  
+- Bioterrorismo  
+- Amenazas biológicas  
+
+Nuestra misión es proteger a la humanidad y prepararla para eventos extremos mediante tecnología avanzada.
+</div>
+</div>
+
+<!-- ARES -->
+<div id="ares" class="screen">
+<button onclick="go('menu')">⬅ Volver</button>
+<h1>Proyecto ARES</h1>
+
+<div class="box">
+El Proyecto ARES desarrolla unidades humanas mejoradas.
+
+Resultados:
+
+- Fuerza aumentada  
+- Reflejos sobrehumanos  
+- Resistencia extrema  
+
+Usados en misiones donde humanos normales no sobreviven.
+</div>
+</div>
+
+<!-- CLASIFICADO -->
+<div id="clasificado" class="screen">
+<button onclick="go('menu')">⬅ Volver</button>
+<h1>Archivos Clasificados</h1>
+
+<div class="box">
+[ACCESO RESTRINGIDO]
+
+Unidades desarrolladas similares a operativos tácticos mejorados.
+
+Uso de bioarmas autorizado en situaciones críticas.
+
+Cualquier infiltración será neutralizada mediante protocolos biológicos.
+
+Nivel de amenaza:
+CRÍTICO.
+</div>
+</div>
+
+<script>
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* TEXTO ANIMADO */
+let text = `
+Inicializando sistema...
+
+Escaneando datos biométricos...
+Verificando identidad...
+
+ADVERTENCIA:
+Cualquier infiltración será considerada amenaza activa.
+
+Protocolo de defensa biológica listo.
+Bioarmas autorizadas en caso de intrusión.
+
+Acceso concedido.
+
+Bienvenido al sistema del Proyecto ARES.
+`;
+
+let i = 0;
+function escribir() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(escribir, 25);
+  } else {
+    document.getElementById("btn").style.display = "block";
+  }
+}
+
+escribir();
+</script>
+
+</body>
+</html>
